@@ -1,0 +1,19 @@
+
+mybatis框架提供了自动生成代码的功能，但是在使用过程中会有很多问题。
+在使用中如果遇到了只生成insert和insertSeletive方法，而不生成其他根据primary key查询更新删除的方法。
+解决方案如下：
+1.检查数据库中的表是否有主键，如果没有主键是不会生成类似selectByPrimaryKey之类的方法的。
+2.检查generatorConfig.xml配置文件中的table标签是否把这些属性设为了false，默认是true，如果设为了false则无法生成。
+<pre><code>
+<table tableName=“user_info” domainObjectName="UserDAO" 
+               enableCountByExample=“false” enableUpdateByExample=“false”
+               enableDeleteByExample=“false” enableSelectByExample=“false”
+               enableSelectByPrimaryKey=“true” enableUpdateByPrimaryKey=“true”
+               enableDeleteByPrimaryKey=“true”  />
+</code></pre>
+3.如果使用的mysql驱动太高，那就可能无法生成，开发过程中就遇到过在一台机器上用的8.0.15可以生成，但是另一台机器却不能生成，使用5.x版本(eg:5.1.35)的就可以生成。
+<pre><code>
+        <groupId>mysql</groupId>
+	<artifactId>mysql-connector-java</artifactId>
+	<version>5.1.35</version>
+</code></pre>
