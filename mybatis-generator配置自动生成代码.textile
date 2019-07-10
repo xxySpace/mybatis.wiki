@@ -1,0 +1,74 @@
+mybatis-generator是一款在使用mybatis框架时，自动生成model，dao和mapper的工具。以下是本人的使用心得。
+本人使用的是maven构建，首先需要在pom.xml文件添加mybatis-generator依赖包以及插件，配置如下：
+　　pom.xml  
+dependencies中添加：
+<pre><code>
+<dependency>
+    <groupId>org.mybatis.generator</groupId>
+    <artifactId>mybatis-generator-core</artifactId>
+    <version>1.3.2</version>
+
+<pre><code></dependency></code></pre>
+</code></pre>
+在build的plugins中添加：
+<pre><code>
+<plugin>
+    <groupId>org.mybatis.generator</groupId>
+    <artifactId>mybatis-generator-maven-plugin</artifactId>
+    <version>1.3.2</version>
+    <configuration>
+　　　　　　　<!-- mybatis用于生成代码的配置文件 -->
+    　　<configurationFile>src/main/resources/mybatis-generator.xml</configurationFile>
+        <verbose>true</verbose>
+        <overwrite>true</overwrite>
+
+    <pre><code></configuration></code></pre>
+
+<pre><code></plugin></code></pre>
+</code></pre>
+
+mybatis-generator.xml文件
+<pre><code>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<pre><code><generatorConfiguration>
+
+    <context id="DB2Tables" targetRuntime="MyBatis3">
+        <!--数据库里连接地址账号密码-->
+        <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                        connectionURL="jdbc:mysql://127.0.0.1:3306/seckill" userId="root"
+                        password="tiger">
+        </jdbcConnection>
+        <!--生成DataObject实体类文件位置-->
+        <javaModelGenerator targetPackage="com.xxy.seckill.seckillmanagement.dataobject"
+                            targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+        <!--生成mapper.xml配置文件位置-->
+        <sqlMapGenerator targetPackage="mapping"
+                         targetProject="src/main/resources">
+            <property name="enableSubPackages" value="true"/>
+        </sqlMapGenerator>
+        <!--生成mapper接口文件位置-->
+        <javaClientGenerator targetPackage="com.xxy.seckill.seckillmanagement.dao"
+                             targetProject="src/main/java" type="XMLMAPPER">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+        <!--需要生成的实体类对应的表名，多个实体类复制多份该配置即可-->
+        <table tableName="code_dict" domainObjectName="DictDAO"
+               enableCountByExample="false" enableUpdateByExample="false"
+               enableDeleteByExample="false" enableSelectByExample="false"
+               selectByExampleQueryId="false">
+        </table>
+
+    </context>
+</generatorConfiguration></code></pre>
+</code></pre>
+
+最后如果是eclipse,则右击工程，maven build，添加命令mybatis-generator:generate，代码生成完毕。
+如果是idea,新增一个命令行为mybatis-generator:generate的maven的配置，然后运行，代码生成完毕。
+相关pom.xml和mybatis-generator.xml文件存至code
