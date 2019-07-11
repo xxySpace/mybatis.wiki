@@ -71,4 +71,4 @@ mybatis-generator.xml文件
 
 最后如果是eclipse,则右击工程，maven build，添加命令mybatis-generator:generate，代码生成完毕。
 如果是idea,新增一个命令行为mybatis-generator:generate的maven的配置，然后运行，代码生成完毕。
-相关pom.xml和mybatis-generator.xml文件存至code
+相关pom.xml和mybatis-generator.xml文件参考项目seckillManagement。 
