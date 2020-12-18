@@ -1,0 +1,10 @@
+背景：
+  springboot项目引入mybatis代码生成包，生成的mapper.xml后续我们会引入自己写的方法。但是当表结构更新的时候，相应的对象、dao层和xml都需要更新，所以这时候改起来就不方便。
+解决方案：
+  设置一个dao层对应多个mapper.xml，比如增加一个ExMapper.xml用于写非自动生成代码（之后称之为“业务代码”）。
+解决：
+  application.yml配置mapper-location扫描路径
+<pre><code>mybatis:
+  mapper-locations: classpath*:dao/*.xml,classpath*:org/linlinjava/litemall/db/**/*Mapper.xml
+  type-aliases-package: org.linlinjava.litemall.db.domain
+</code></pre>
